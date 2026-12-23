@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #041f22 0%, #00464d 50%, #007d87 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ambient background glows for glassmorphism depth */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    width: 340px;
+    height: 340px;
+    background: rgba(0, 125, 135, 0.45);
+    top: -60px;
+    left: -60px;
+}
+
+body::after {
+    width: 380px;
+    height: 380px;
+    background: rgba(255, 255, 255, 0.22);
+    bottom: -80px;
+    right: -80px;
+}
+
+.form-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgba(248, 250, 252, 0.7);
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    color: rgba(248, 250, 252, 0.88);
+}
+
+input {
+    font-family: inherit;
+    width: 100%;
+    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #ffffff;
+    color-scheme: dark;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: rgba(248, 250, 252, 0.45);
+}
+
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #007d87;
+    box-shadow: 0 0 0 3px rgba(0, 125, 135, 0.35);
+}
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    font-family: "Space Grotesk", sans-serif;
+    flex: 1;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button[type="submit"] {
+    background-color: #007d87;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 6px 18px rgba(0, 125, 135, 0.4);
+}
+
+button[type="submit"]:hover {
+    background-color: #00666e;
+    box-shadow: 0 8px 22px rgba(0, 125, 135, 0.5);
+}
+
+button[type="reset"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+button[type="reset"]:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.output {
+    display: none;
+}
+
+.output:has(p:not(:empty)) {
+    display: block;
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.9rem;
+    color: rgba(248, 250, 252, 0.85);
+}
+
+.output p {
+    margin-bottom: 6px;
+    line-height: 1.45;
+}
+
+.output p:last-child {
+    margin-bottom: 0;
+}
+
+.output p:empty {
+    display: none;
+}
+
+#welcome {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
